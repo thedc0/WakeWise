@@ -157,7 +157,7 @@ while true; do
         3) cancel_alarm ;;
         4) play_sound ;;
         5) stop_all_alarms
-           success "All alarms stopped. Yee...you waked up! Have a great day! Goodbye!"
+           success "All alarms stopped. Yee...you woke up! Have a great day! Goodbye!"
            echo ""
            exit 0 ;;
         *) failure "Invalid option. Choose 1 to 5." ;;
