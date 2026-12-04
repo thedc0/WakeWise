@@ -34,8 +34,19 @@ show_menu() {
 }
 
 play_sound() {
-    powershell.exe -c "[console]::beep(1000,500)"
+    if command -v powershell.exe >/dev/null 2>&1; then
+        powershell.exe -c "[console]::beep(1000,500)"
+    elif command -v paplay >/dev/null 2>&1 && [ -f /usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga ]; then
+        paplay /usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga
+    else
+        echo "  *** BEEP BEEP ***"
+        printf '\a'
+        sleep 1
+    fi
 }
+
+#play_sound() {
+  #  powershell.exe -c "[console]::beep(1000,500)"}
 
 keep_ringing() {
     while true; do
